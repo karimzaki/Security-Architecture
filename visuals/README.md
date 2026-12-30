@@ -1,6 +1,6 @@
 # Visual flows
 
-Pictures of the cases and designs in these repositories.
+One picture for each lesson in these repositories.
 
 <details>
 <summary><b>Words used on this page</b></summary>
@@ -18,7 +18,7 @@ Each picture is 2160 x 2700 pixels. You may share them with a link to this repos
 
 ### 01. The password was reset. The old one still worked.
 
-<img src="01-password-reset.png" alt="Five steps show how a password reset in Active Directory did not reach Microsoft 365, and the correct way to reset." width="480">
+<img src="01-password-reset.png" alt="Five steps show how a password reset in Active Directory may not reach Microsoft 365, and the correct way to reset." width="480">
 
 ### 02. The security rule was ON. It protected nothing.
 
@@ -48,17 +48,17 @@ Each picture is 2160 x 2700 pixels. You may share them with a link to this repos
 
 <img src="08-wrong-title.png" alt="Comparison of what the alert title said and what the logs showed." width="480">
 
-### 09. 31 security settings. Never in one policy.
+### 09. Many security settings. Never in one policy.
 
-<img src="09-31-settings.png" alt="Bar chart of 31 settings in six groups, colored by risk, with the rollout order." width="480">
+<img src="09-settings-by-risk.png" alt="Six groups of Windows settings, colored by risk, with the rollout order." width="480">
 
 ### 10. One new certificate. Six places to check.
 
 <img src="10-certificate.png" alt="Six services around a new certificate. OAuth has its own certificate." width="480">
 
-### 11. The best technology was not the right choice
+### 11. The best technology is not always the right choice
 
-<img src="11-remote-access.png" alt="Four remote access options with the decision for each one." width="480">
+<img src="11-remote-access.png" alt="Four remote access options and when each one fits." width="480">
 
 ### 12. Five security frameworks. Five simple questions.
 

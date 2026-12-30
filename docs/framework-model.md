@@ -57,7 +57,7 @@ CAF is written for Azure. I use its foundation areas as a delivery structure for
 |---|---|---|
 | Reliability | Can this control lock us out? | Conditional Access needs emergency accounts |
 | Security | Which attack does it stop? | Device code flow block |
-| Cost Optimization | Is this signal worth its ingestion? | Filter event 4662 or pay for it |
+| Cost Optimization | Is this signal worth its ingestion? | Filter a noisy event, or pay for all of it |
 | Operational Excellence | Who runs it on a holiday? | Rule owner and review date |
 | Performance Efficiency | Does it slow people or systems? | Session proxy and scanning |
 

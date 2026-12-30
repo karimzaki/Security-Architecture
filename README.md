@@ -1,20 +1,20 @@
 # Security Architecture
 
-My other repositories contain settings, queries and scripts for single products. This one explains the thinking that connects them: which framework to use, how to choose between options, how a small team responds to an incident, and what I learned from real cases.
+My other repositories contain settings, queries and scripts for single products. This one explains the thinking that connects them: which framework to use, how to choose between options, how a small team responds to an incident, and the lessons that matter most.
 
 ## Where to start
 
 1. Read the [framework model](docs/framework-model.md) to see how WAF, CAF, Zero Trust and the benchmark work together.
 2. Follow the [Zero Trust roadmap](zero-trust/README.md).
 3. Study the [remote access decision](designs/remote-access-for-unmanaged-devices.md).
-4. Read the [field notes](docs/field-notes.md) for 15 short stories from real work.
+4. Read the [field notes](docs/field-notes.md) for 15 short lessons.
 
 ## Contents
 
 | Area | What is there |
 |---|---|
 | [Framework model](docs/framework-model.md) | Which framework answers which question |
-| [Field notes](docs/field-notes.md) | 15 short stories from real cases, with pictures |
+| [Field notes](docs/field-notes.md) | 15 short lessons, with pictures |
 | [Visual flows](visuals/README.md) | 12 pictures, one lesson each |
 | [Zero Trust roadmap](zero-trust/README.md) | Six stages with exit tests |
 | [Remote access design](designs/remote-access-for-unmanaged-devices.md) | Unmanaged devices, options and decision |
@@ -28,13 +28,13 @@ My other repositories contain settings, queries and scripts for single products.
 
 Replace the values in `<ANGLE_BRACKETS>` with your own and try everything in a test environment first. The queries are checked with Microsoft's KQL parser and the scripts with the PowerShell parser (December 2026), but they have not been run in your tenant.
 
-The cases come from real work. Names, addresses, dates and other details that could identify an organization are removed. I also check designs against the Well-Architected Framework, the Cloud Adoption Framework, Zero Trust and the Microsoft cloud security benchmark; [Security-Architecture](https://github.com/karimzaki/Security-Architecture) explains how.
+I write these guides from my experience with Microsoft security. The examples are general and do not describe a specific organization. I also check designs against the Well-Architected Framework, the Cloud Adoption Framework, Zero Trust and the Microsoft cloud security benchmark; [Security-Architecture](https://github.com/karimzaki/Security-Architecture) explains how.
 
 ## My other repositories
 
 | Repository | Subject |
 |---|---|
-| [isoc](https://github.com/karimzaki/isoc) | SOC runbooks, hunting and anonymized cases |
+| [isoc](https://github.com/karimzaki/isoc) | SOC runbooks, hunting and practical scenarios |
 | [Microsoft-Entra-ID](https://github.com/karimzaki/Microsoft-Entra-ID) | Identity, Conditional Access and privileged roles |
 | [Microsoft-Intune](https://github.com/karimzaki/Microsoft-Intune) | Device hardening, remediations and BYOD |
 | [Active-Directory](https://github.com/karimzaki/Active-Directory) | AD hardening and domain controller modernization |

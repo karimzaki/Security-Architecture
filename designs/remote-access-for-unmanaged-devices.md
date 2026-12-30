@@ -1,6 +1,6 @@
-# Decision: remote access from unmanaged devices
+# Remote access from personal computers: how to choose
 
-People had to work from home on their own computers. Some needed only email and files. Others needed programs that run on servers inside the office. We compared four ways to do this. This page shows the options, why we selected one, what we accepted as a disadvantage, and what has changed since then.
+People want to work from their own computers. Some need only email and files. Others need programs that run on servers inside the office. This page compares four ways to do it, shows when each one fits, and gives a design and tests that you can reuse.
 
 <details>
 <summary><b>Words used on this page</b></summary>
@@ -11,31 +11,27 @@ People had to work from home on their own computers. Some needed only email and 
 
 </details>
 
-<img src="../visuals/11-remote-access.png" alt="Four options and the decision" width="560">
+<img src="../visuals/11-remote-access.png" alt="Four remote access options and when each one fits" width="560">
 
-## Context
+## Start with the need
 
-Staff need to work from personal computers. Enrollment of personal devices is not allowed.
+| Group | Needs | Usual answer |
+|---|---|---|
+| 1 | Email, files and Teams | Microsoft 365 in a browser |
+| 2 | Programs or files that stay on-premises | One of the four options below |
 
-| Group | Needs |
-|---|---|
-| 1 | Microsoft 365 in a browser |
-| 2 | The same, plus a remote desktop to an office computer, file shares and desktop applications that run on-premises |
+## Four options
 
-## Options
-
-| Option | For | Against | Decision |
+| Option | Good | Limit | Choose it when |
 |---|---|---|---|
-| Traditional VPN | Known | Puts an unmanaged device on the network | Rejected |
-| Azure Virtual Desktop | Strong isolation, clean design | Applications and data were on-premises, so cost and latency were high | Later, when applications move |
-| Entra Private Access | Per-app access, no VPN | At decision time it needed a joined device and a separate license | Not possible then; review now |
-| RD Gateway with Entra application proxy | Pre-authentication, uses existing servers and licenses | More servers to harden, session is still a full desktop | **Selected for phase 1** |
+| Traditional VPN | Well known | Puts a personal computer on the company network | Only for managed devices |
+| Azure Virtual Desktop | Strong isolation, clean design | Slow and expensive when applications and data stay on-premises | Applications are in Azure, or move there soon |
+| Entra Private Access | Access to one application, no VPN | Needs its own license. Entra registered Windows devices are supported in preview | You want to replace VPN and can test a preview |
+| RD Gateway with Entra application proxy | Sign-in check before the connection, uses Windows servers you may already have | More servers to protect, and the user gets a full desktop | Applications must stay on-premises |
 
-### What has changed since
+The best design is the one that fits your applications, licenses and team today. Write down the reason and the date of the next review.
 
-Microsoft now supports Private Access from Entra registered Windows devices, in preview, for private application traffic. It still needs a Private Access or Entra Suite license. A new project should test this option first. I keep the old reasoning here because a decision record should show what was true on the day.
-
-## Design
+## Example design: gateway option
 
 ```mermaid
 flowchart LR
@@ -56,9 +52,9 @@ flowchart LR
 | Network | Deny by default from the gateway segment |
 | Detection | Gateway, Windows, Entra and firewall logs on one timeline |
 
-## Tradeoffs accepted
+## Disadvantages to accept
 
-- The user sees company data on a screen we do not manage. A photo is always possible.
+- The user sees company data on a screen that you do not manage. A photo is always possible.
 - Redirection is off, so some work is slower.
 - Two access paths need two support guides.
 
