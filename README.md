@@ -1,20 +1,47 @@
 # Security Architecture
 
-Private Microsoft security engineering knowledge repository for reusable, sanitized resources.
+My other repositories contain settings, queries and scripts for single products. This one explains the thinking that connects them: which framework to use, how to choose between options, how a small team responds to an incident, and what I learned from real cases.
 
-## Repository structure
+## Where to start
 
-| Directory | Purpose |
+1. Read the [framework model](docs/framework-model.md) to see how WAF, CAF, Zero Trust and the benchmark work together.
+2. Follow the [Zero Trust roadmap](zero-trust/README.md).
+3. Study the [remote access decision](designs/remote-access-for-unmanaged-devices.md).
+4. Read the [field notes](docs/field-notes.md) for 15 short stories from real work.
+
+## Contents
+
+| Area | What is there |
 |---|---|
-| [zero-trust/](zero-trust/) | Zero Trust architecture and maturity assessments |
-| [designs/](designs/) | Logical and technical architecture designs |
-| [assessments/](assessments/) | Gap assessments and security roadmaps |
-| [sops/](sops/) | Standard operating procedures and governance |
+| [Framework model](docs/framework-model.md) | Which framework answers which question |
+| [Field notes](docs/field-notes.md) | 15 short stories from real cases, with pictures |
+| [Visual flows](visuals/README.md) | 12 pictures, one lesson each |
+| [Zero Trust roadmap](zero-trust/README.md) | Six stages with exit tests |
+| [Remote access design](designs/remote-access-for-unmanaged-devices.md) | Unmanaged devices, options and decision |
+| [Decision record template](designs/decision-record-template.md) | One page per decision |
+| [Incident operating model](sops/incident-operating-model.md) | Severity, roles and RACI for a small team |
+| [Change and exception process](sops/change-and-exception.md) | How a control goes live and how it is excused |
+| [Control matrix](assessments/control-matrix.md) | Control to WAF, CAF, benchmark, ISO 27001 and evidence |
+| [Workload review](assessments/waf-security-review.md) | Twelve questions from the WAF security checklist |
 
-## Contribution and security standards
+## Before you use it
 
-- Never commit credentials, secrets, personal data, customer names or live tenant identifiers.
-- Use sanitized samples and document prerequisites, permissions, supported versions and expected results.
-- Test changes in a non-production environment; document validation, exceptions and rollback where applicable.
-- Review changes and verify product guidance against [Microsoft Learn](https://learn.microsoft.com/security/).
-- Treat examples as draft until tested and approved for deployment.
+Replace the values in `<ANGLE_BRACKETS>` with your own and try everything in a test environment first. The queries are checked with Microsoft's KQL parser and the scripts with the PowerShell parser (December 2026), but they have not been run in your tenant.
+
+The cases come from real work. Names, addresses, dates and other details that could identify an organization are removed. I also check designs against the Well-Architected Framework, the Cloud Adoption Framework, Zero Trust and the Microsoft cloud security benchmark; [Security-Architecture](https://github.com/karimzaki/Security-Architecture) explains how.
+
+## My other repositories
+
+| Repository | Subject |
+|---|---|
+| [isoc](https://github.com/karimzaki/isoc) | SOC runbooks, hunting and anonymized cases |
+| [Microsoft-Entra-ID](https://github.com/karimzaki/Microsoft-Entra-ID) | Identity, Conditional Access and privileged roles |
+| [Microsoft-Intune](https://github.com/karimzaki/Microsoft-Intune) | Device hardening, remediations and BYOD |
+| [Active-Directory](https://github.com/karimzaki/Active-Directory) | AD hardening and domain controller modernization |
+| [Microsoft-Sentinel](https://github.com/karimzaki/Microsoft-Sentinel) | Analytics rules, cost and coverage |
+| [Microsoft-Defender-XDR](https://github.com/karimzaki/Microsoft-Defender-XDR) | Exposure, custom detections and XDR operations |
+| [Microsoft-Purview](https://github.com/karimzaki/Microsoft-Purview) | Labels, DLP and Endpoint DLP |
+| [exchangeonline](https://github.com/karimzaki/exchangeonline) | Mail security and migrations |
+| [Security-Automation](https://github.com/karimzaki/Security-Automation) | Safe automation patterns and scripts |
+
+Karim Zaki, Microsoft security architect. These are my own views. Corrections are welcome: open an issue.

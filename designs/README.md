@@ -1,3 +1,10 @@
-# Logical and technical architecture designs
+# Designs
 
-Store reusable, sanitized resources here. Include purpose, prerequisites, permissions, validation and rollback where relevant. Check official guidance: https://learn.microsoft.com/security/.
+Options, decision, and what we gave up.
+
+| Document | Use it for |
+|---|---|
+| [Remote access from unmanaged devices](remote-access-for-unmanaged-devices.md) | Worked example |
+| [Decision record template](decision-record-template.md) | Start a new record |
+
+[Repository home](../README.md)
