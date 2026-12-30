@@ -1,0 +1,35 @@
+# Proposed editorial sequence
+
+The first wave establishes architecture and SOC foundations, then showcases measurable engineering methods. The remainder expands into specialist projects. No dates are scheduled; publication requires review and approval. Publish a standalone WordPress technical explanation, then repurpose the approved summary as a LinkedIn project or concept post.
+
+| Order | Topic | Suggested WordPress title | LinkedIn treatment |
+|---:|---|---|---|
+| 1 | [From security frameworks to engineering decisions](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/projects/frameworks-to-controls.md) | How Microsoft security frameworks fit together in practice | Concept post |
+| 2 | [iSOC operating model and incident lifecycle](https://github.com/karimzaki/isoc/blob/main/portfolio/projects/soc-operating-model.md) | Building a Microsoft-centric SOC: from triage to accountable closure | Design showcase |
+| 3 | [Conditional Access baseline and rollout](https://github.com/karimzaki/Microsoft-Entra-ID/blob/main/portfolio/projects/conditional-access-baseline.md) | How to validate Conditional Access before enforcing a baseline | Project reference |
+| 4 | [Risk-based Windows endpoint hardening](https://github.com/karimzaki/Microsoft-Intune/blob/main/portfolio/projects/risk-based-endpoint-hardening.md) | A phased Intune hardening program without unnecessary disruption | Project reference |
+| 5 | [Classification and DLP architecture](https://github.com/karimzaki/Microsoft-Purview/blob/main/portfolio/projects/classification-and-dlp.md) | Beyond sensitivity labels: designing layered data protection | Design showcase |
+| 6 | [Context-aware threat-intelligence detection engineering](https://github.com/karimzaki/Microsoft-Sentinel/blob/main/portfolio/projects/ioc-detection-tuning.md) | How to tune noisy IOC rules without losing detection visibility | Project reference |
+| 7 | [Sentinel cost and telemetry coverage optimization](https://github.com/karimzaki/Microsoft-Sentinel/blob/main/portfolio/projects/sentinel-cost-coverage.md) | Reducing Sentinel ingestion without creating blind spots | Project reference |
+| 8 | [Risk-based vulnerability remediation pipeline](https://github.com/karimzaki/Microsoft-Defender-XDR/blob/main/portfolio/projects/vulnerability-remediation-pipeline.md) | From Defender vulnerability findings to verified remediation | Project reference |
+| 9 | [Insider Risk Management in integrated SOC operations](https://github.com/karimzaki/isoc/blob/main/portfolio/projects/insider-risk-integrated-soc.md) | Integrating Purview Insider Risk with Defender XDR and SOC case handling | Design showcase |
+| 10 | [Evidence-led Active Directory hardening](https://github.com/karimzaki/Active-Directory/blob/main/portfolio/projects/ad-hardening.md) | Hardening Active Directory without breaking legacy dependencies | Project reference |
+| 11 | [Mail domain authentication and protection baseline](https://github.com/karimzaki/exchangeonline/blob/main/portfolio/projects/mail-domain-authentication.md) | Moving toward DMARC enforcement without disrupting legitimate mail | Project reference |
+| 12 | [Microsoft Graph application permission assurance](https://github.com/karimzaki/Security-Automation/blob/main/portfolio/projects/graph-permission-assurance.md) | Auditing Microsoft Graph app permissions with least privilege | Project reference |
+| 13 | [Secure remote access for unmanaged endpoints](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/projects/unmanaged-device-access.md) | Choosing a secure remote access architecture for BYOD | Design showcase |
+| 14 | [Microsoft security field lessons](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/projects/security-field-notes.md) | Lessons from Microsoft security engineering: from configuration to evidence | Concept post |
+| 15 | [Hybrid identity password change assurance](https://github.com/karimzaki/Microsoft-Entra-ID/blob/main/portfolio/projects/hybrid-password-assurance.md) | When a hybrid password reset does not behave as expected | Project reference |
+| 16 | [Privileged access and role assurance](https://github.com/karimzaki/Microsoft-Entra-ID/blob/main/portfolio/projects/privileged-identity-review.md) | Privileged access review: beyond a list of administrators | Project reference |
+| 17 | [BYOD application protection without full enrollment](https://github.com/karimzaki/Microsoft-Intune/blob/main/portfolio/projects/byod-app-protection.md) | Protecting work data on personal devices with Intune | Design showcase |
+| 18 | [Intune remediation engineering](https://github.com/karimzaki/Microsoft-Intune/blob/main/portfolio/projects/safe-remediation-pairs.md) | Writing Intune remediations that are safe to pilot | Project reference |
+| 19 | [Endpoint DLP pilot and verification](https://github.com/karimzaki/Microsoft-Purview/blob/main/portfolio/projects/endpoint-dlp-pilot.md) | How to design an Endpoint DLP pilot with measurable exit criteria | Project reference |
+| 20 | [SIEM telemetry health and operational assurance](https://github.com/karimzaki/Microsoft-Sentinel/blob/main/portfolio/projects/sentinel-health-workbook.md) | Building a Sentinel telemetry health dashboard | Project reference |
+| 21 | [Defender XDR custom detection engineering](https://github.com/karimzaki/Microsoft-Defender-XDR/blob/main/portfolio/projects/xdr-custom-detection-engineering.md) | Designing and validating Defender XDR custom detections | Project reference |
+| 22 | [Case task assignment and notification design](https://github.com/karimzaki/Microsoft-Defender-XDR/blob/main/portfolio/projects/xdr-case-task-notifications.md) | How to route SOC case tasks to the right people | Design showcase |
+| 23 | [Domain controller modernization and reversible cutover](https://github.com/karimzaki/Active-Directory/blob/main/portfolio/projects/dc-modernization.md) | Planning a domain controller migration with verified rollback gates | Project reference |
+| 24 | [Cloud email migration with staged validation](https://github.com/karimzaki/exchangeonline/blob/main/portfolio/projects/workspace-migration.md) | A practical Google Workspace to Microsoft 365 migration plan | Project reference |
+| 25 | [Exchange Server modernization and hybrid continuity](https://github.com/karimzaki/exchangeonline/blob/main/portfolio/projects/exchange-modernization.md) | Planning an Exchange Subscription Edition migration and hybrid validation | Project reference |
+| 26 | [Safe, observable security automation patterns](https://github.com/karimzaki/Security-Automation/blob/main/portfolio/projects/secure-automation-patterns.md) | How to design security automation that is safe to operate | Concept post |
+| 27 | [SOC investigation and hunting knowledge base](https://github.com/karimzaki/isoc/blob/main/portfolio/projects/soc-investigation-library.md) | Building a reusable KQL investigation library for everyday SOC operations | Project reference |
+
+See [publication workflow](publishing-workflow.md) and [master catalog](catalog.md).

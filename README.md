@@ -2,6 +2,13 @@
 
 My other repositories contain settings, queries and scripts for single products. This one explains the thinking that connects them: which framework to use, how to choose between options, how a small team responds to an incident, and the lessons that matter most.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Read the [framework model](docs/framework-model.md) to see how WAF, CAF, Zero Trust and the benchmark work together.
