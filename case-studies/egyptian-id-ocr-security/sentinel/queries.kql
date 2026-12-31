@@ -1,0 +1,59 @@
+// Sentinel hunting and scheduled-rule candidates for Egyptian ID OCR project.
+// Enable AzureActivity, Key Vault AuditEvent diagnostics to AzureDiagnostics
+// (or adapt to resource-specific tables), and Entra AuditLogs.
+// Replace placeholders. Test table schemas, baselines, suppression and alert entities.
+
+// RULE 1: Key Vault denied secret access — run every 15m, lookback 30m, severity Medium
+AzureDiagnostics
+| where TimeGenerated > ago(30m)
+| where ResourceProvider =~ "MICROSOFT.KEYVAULT"
+| where ResourceId has "<KEY_VAULT_NAME>"
+| where OperationName has_any ("SecretGet", "SecretList", "Secret")
+| where ResultType has_any ("Forbidden", "Unauthorized", "403", "401") or ResultSignature in ("401","403")
+| summarize Attempts=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIPAddress, identity_claim_appid_g, OperationName, ResultType, ResourceId
+| where Attempts >= 3
+
+// RULE 2: Key Vault secret retrieval from unexpected public IPs — run hourly, lookback 1h, severity High
+// Replace known approved egress IPs; private endpoint source addresses may differ.
+let ApprovedIPs = dynamic(["<APPROVED_EGRESS_IP>"]);
+AzureDiagnostics
+| where TimeGenerated > ago(1h)
+| where ResourceProvider =~ "MICROSOFT.KEYVAULT"
+| where ResourceId has "<KEY_VAULT_NAME>"
+| where OperationName has "SecretGet"
+| where ResultType =~ "Success" or ResultSignature == "200"
+| where isnotempty(CallerIPAddress) and CallerIPAddress !in (ApprovedIPs)
+| project TimeGenerated, CallerIPAddress, OperationName, ResourceId, identity_claim_appid_g
+
+// RULE 3: Key Vault / Document Intelligence configuration changes — run every 15m, lookback 30m, severity High
+AzureActivity
+| where TimeGenerated > ago(30m)
+| where ActivityStatusValue =~ "Success"
+| where ResourceProviderValue in~ ("MICROSOFT.KEYVAULT","MICROSOFT.COGNITIVESERVICES")
+| where OperationNameValue has_any ("write","delete","regenerateKey","listKeys")
+| project TimeGenerated, Caller, CallerIpAddress, ResourceProviderValue, OperationNameValue, ResourceId, CorrelationId
+
+// RULE 4: Privileged role assignment activity — run every 15m, lookback 30m, severity High
+AzureActivity
+| where TimeGenerated > ago(30m)
+| where OperationNameValue has "Microsoft.Authorization/roleAssignments/write"
+| where ActivityStatusValue =~ "Success"
+| project TimeGenerated, Caller, CallerIpAddress, ResourceId, CorrelationId
+
+// RULE 5: Application-specific OCR security events — REQUIRES CUSTOM INSTRUMENTATION
+// Azure Function should emit structured events WITHOUT ID numbers or document contents.
+// Suggested custom table: OcrSecurity_CL (TimeGenerated, EventName, UserObjectId, CorrelationId, Outcome).
+// OcrSecurity_CL
+// | where TimeGenerated > ago(15m)
+// | where EventName in ("UploadDenied","OCRRateLimitExceeded","UnexpectedModelInvocation")
+// | summarize Events=count() by EventName, UserObjectId, Outcome
+// | where Events >= 5
+
+// RULE 6: Power Platform flow monitoring
+// Flow execution and connector events are NOT guaranteed in AzureDiagnostics.
+// Onboard supported Power Platform audit telemetry to Sentinel, inspect actual table,
+// then write detections for unusual runs, owner changes, connector edits and failures.
+
+// RESPONSE: Confirm authorized change/identity; review Key Vault and AzureActivity;
+// revoke compromised credentials if applicable, rotate affected keys, isolate workflow,
+// preserve non-PII evidence and document data exposure assessment.
