@@ -1,6 +1,57 @@
-# Control matrix
+# Security Architecture Control Matrix
 
-This table connects each security control to the frameworks and to a query, script or guide that can prove it. Use it to prepare for an audit or to review your own environment.
+## Why does this matrix exist?
+
+Imagine starting a security assessment and asking: **What should we secure, which best practices should we follow, and how can we prove that our environment is protected?**
+
+This matrix is a practical starting point for security architects, engineers and assessment teams. It connects Microsoft security guidance to actionable controls, technical checks and assessment evidence across identity, endpoints, data protection and security operations.
+
+## Understanding the frameworks
+
+| Framework | What is it? | Why do we use it? |
+|---|---|---|
+| [CAF — Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/overview) | Guidance for adopting, governing, securing and operating Azure. | Establish organizational direction, responsibilities and cloud security standards. |
+| [WAF — Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/what-is-well-architected-framework) | Guidance for designing and evaluating Azure workloads across five architectural pillars, including security. | Make informed architecture decisions and evaluate workload design. This matrix focuses on its security pillar. |
+| [MCSB — Microsoft Cloud Security Benchmark](https://learn.microsoft.com/security/benchmark/azure/) | Microsoft's recommended cloud security controls and implementation guidance. | Identify specific security controls and assess security posture. |
+
+CAF and WAF are Azure-centered frameworks. This repository applies relevant principles to broader Microsoft security and hybrid environments; use product-specific guidance to validate implementation.
+
+## How they work together
+
+```mermaid
+flowchart TD
+    A["CAF · Plan and govern"] --> B["WAF · Design securely"]
+    B --> C["MCSB · Identify security controls"]
+    C --> D["Implement controls"]
+    D --> E["Collect evidence and assess"]
+    E --> F["Improve and reassess"]
+    F -.-> B
+```
+
+This is a suggested assessment workflow, not a mandatory Microsoft implementation sequence. The frameworks complement one another and should be used iteratively.
+
+## How to use this matrix
+
+1. **Define scope:** Identify the workloads, services and business risks being assessed.
+2. **Select controls:** Review the framework mappings and choose controls relevant to the scope.
+3. **Collect evidence:** Use the linked KQL queries, scripts or guides, alongside configuration review and testing.
+4. **Assess gaps:** Record the control status, maturity score, evidence date, risk and responsible owner.
+5. **Remediate and validate:** Prioritize gaps, implement improvements and reassess effectiveness.
+
+### Practical example: Protecting user identities
+
+Suppose you want to reduce the risk of compromised accounts.
+
+- **CAF:** Establish identity security requirements across the environment.
+- **WAF:** Design authentication and access controls using least privilege and defense in depth.
+- **MCSB:** Refer to Identity Management (IM) and Privileged Access (PA) controls, as applicable.
+- **Implementation:** Configure MFA and appropriate Conditional Access policies.
+- **Evidence:** Review policy settings, exclusions and sign-in results using the related Microsoft Entra ID resources in the matrix.
+- **Outcome:** Identify gaps, assign remediation and retest.
+
+The linked resources provide a starting point for evidence collection; a query or configuration alone does not prove a control is fully effective.
+
+## Control mappings and evidence
 
 <details>
 <summary><b>Words used on this page</b></summary>
