@@ -4,6 +4,8 @@
 
 > Reference design, not a deployed production solution. Never upload real national ID images, credentials, or extracted PII to this public repository.
 
+**Implementation walkthrough:** [Technical implementation, RBAC, Key Vault, Conditional Access and flowchart](IMPLEMENTATION.md).
+
 ## The challenge
 Employees upload Egyptian national ID images for approved verification. A custom Azure AI Document Intelligence extraction model identifies requested fields; the organization must secure identity, secrets, sensitive data, network access and monitoring.
 
