@@ -57,3 +57,20 @@ AzureActivity
 // RESPONSE: Confirm authorized change/identity; review Key Vault and AzureActivity;
 // revoke compromised credentials if applicable, rotate affected keys, isolate workflow,
 // preserve non-PII evidence and document data exposure assessment.
+
+// RULE 7 — Training account read outside the approved identities
+// Enable Blob service StorageRead diagnostics in resource-specific mode.
+// Use a dedicated training account. Replace every placeholder before testing.
+// Schedule 15m, lookback 15m, trigger > 0 rows, High. Map Account AadUserId
+// only for confirmed user identities. Check workload principals separately.
+let ApprovedReaders = dynamic(["<lowercase-document-intelligence-principal-id>", "<lowercase-labeler-object-id>"]);
+StorageBlobLogs
+| where TimeGenerated >= ago(15m)
+| where AccountName =~ "<training-account>" and OperationName =~ "GetBlob"
+| where toint(StatusCode) between (200 .. 299)
+| extend Principal = tolower(tostring(RequesterObjectId))
+| where isempty(Principal) or Principal !in (ApprovedReaders)
+| summarize Reads=count(), LastSeen=max(TimeGenerated) by AccountName, Principal, AuthenticationType
+// Test with a temporary unlisted reader on synthetic data. Remove access after test.
+// Missing principal can indicate SAS or Shared Key. Review auth type and approved releases.
+// Avoid exporting Uri or blob paths. Investigate effective permissions and revoke unintended access.
