@@ -1,31 +1,42 @@
-# Secure ID document OCR — Reference Security Architecture
+# Who Needs the Key? Securing Azure AI Document Intelligence in Microsoft Foundry with Power Automate and Key Vault
 
-**Project: ID document OCR — Secure AI Document Processing**
+If the developer trained the model yesterday, why should they still have access to the IDs uploaded today?
 
-**One project, multiple workstreams:** Azure AI Document Intelligence custom model, Power Apps/Power Automate upload workflow, Azure Function integration, Key Vault, Entra ID, RBAC, Conditional Access, network/data protection, Microsoft Sentinel and compliance mapping. All controls, scripts and articles below belong to this same ID document project.
+Let’s take a practical example. A user uploads an ID through Power Apps. The business needs the expiry date. The developer asks for access to the Storage Account and the key to connect Power Automate. Before assigning any role, I would ask two questions. Which container? And which key?
 
-**Case study | Azure AI Document Intelligence + Power Apps/Power Automate + Azure Key Vault + Microsoft Sentinel**
+We are using Azure AI Document Intelligence in Microsoft Foundry Tools. OCR reads the text. A custom template learns where the expiry date appears on a consistent layout. Reading that date does not prove that the ID is genuine.
 
-> Reference design, not a deployed production solution. Never upload real ID images, credentials, or extracted PII to this public repository.
+The Storage Account holds the training samples and labels in Azure Blob Storage. The secret in this example is the Document Intelligence API key. The flow has no reason to use a Storage Account access key.
 
-**Project documents:**
-- [Architecture, technical steps, management/data planes, identities, RBAC, Key Vault, Conditional Access and diagram](IMPLEMENTATION.md)
-- [Microsoft Sentinel KQL detections and alert candidates](sentinel/queries.kql)
-- [Published WordPress project case study](https://profadmins.com/2026/12/31/secure-generic-id-ocr-azure-ai-waf-se05-mcsb-sentinel/)
+This anonymized reference project uses Power Automate to call an Entra-protected Azure Function. Its managed identity retrieves the Document Intelligence API key from Key Vault. Users receive a status and reference.
 
-**Implementation walkthrough:** [Technical implementation, RBAC, Key Vault, Conditional Access and flowchart](IMPLEMENTATION.md).
+- [Studio setup, permissions, Power Automate, API calls and rotation](IMPLEMENTATION.md)
+- [Microsoft Sentinel queries and alert settings](sentinel/queries.kql)
+- [Read the case study on ProfAdmins](https://profadmins.com/2026/12/31/secure-id-document-processing-azure-ai-waf-se05-mcsb-sentinel/)
 
-## The challenge
-Employees upload ID document images for approved verification. A custom Azure AI Document Intelligence extraction model identifies requested fields; the organization must secure identity, secrets, sensitive data, network access and monitoring.
+## Two paths to Document Intelligence
 
-## Trust boundaries and flow
-1. Entra-authenticated employee → Power Apps/SharePoint controlled upload; enforce Conditional Access, authorized group, file type/size and malware scanning.
-2. Power Automate invokes an Entra-protected Azure Function/Logic App with an approved connection identity; apply environment DLP policies and secure inputs/outputs. Do not expose a public anonymous HTTP trigger.
-3. Backend uses **managed identity** to call Document Intelligence using Entra authentication where supported; use a narrowly scoped runtime identity. Custom model training/build and inference are separated.
-4. If an API key is unavoidable, only the backend managed identity reads the secret from Key Vault via RBAC; never put keys in flows, URLs, code, or logs. Rotation and expiry alerting are mandatory.
-5. Restrict Blob storage, Key Vault and Document Intelligence using private endpoints where supported; Function VNet integration and private DNS; validate actual Power Platform connector/network capabilities before claiming end-to-end private connectivity.
-6. Return minimum required extracted fields to authorized storage. Mask ID in logs and UI; apply defined retention, secure deletion and privacy review.
-7. Send diagnostic logs and selected workload audit events to Log Analytics; deploy Sentinel rules only after confirming schemas and ingestion.
+```mermaid
+flowchart TD
+ subgraph Training
+ D[Model developer] -->|Label samples| B[Training Blob container]
+ B -->|Managed identity read| T[Document Intelligence Studio]
+ T -->|Train and test| M[Custom template]
+ end
+ subgraph Production
+ U[Power Apps upload] --> F[Power Automate]
+ F -->|Entra token| A[Azure Function]
+ K[Key Vault] -->|API key via managed identity| A
+ A -->|Analyze and poll| I[Document Intelligence]
+ I --> V{Date validated?}
+ V -->|Yes| R[Restricted record]
+ V -->|No| H[Authorized review]
+ end
+ M -->|Approved model copy| I
+ A -.->|Redacted events| S[Microsoft Sentinel]
+```
+
+Apply WAF SE:05 at each handoff. In MCSB v1, map MFA and Conditional Access to IM-6 and IM-7, managed identities to IM-3, key isolation and rotation to IM-8, and investigation logs to LT-3. Keep the role assignment, denied test and redacted event as evidence.
 
 ## Control matrix
 | Control | Implementation / evidence | Framework alignment |
@@ -45,7 +56,7 @@ Framework mappings are **design interpretations**, not compliance certification.
 ## Minimum security baseline
 - Separate dev/test/prod and Azure resource groups; use IaC and approval gates.
 - Restrict model training datasets to synthetic or properly authorized samples; review training data retention.
-- Assign inference-only permissions to runtime; disable local auth where supported and tested.
+- Allow only analysis and polling in Function code. Keep key authentication enabled until migration to Entra is complete.
 - Use Key Vault soft delete and purge protection; enable audit logs; restrict secrets read access.
 - Enable storage private access, short retention and lifecycle policies; do not store raw ID in flow run history.
 - Enforce Power Platform DLP connector grouping and least-privilege connection ownership.
@@ -59,7 +70,7 @@ See [sentinel/queries.kql](sentinel/queries.kql) for sample detections and deplo
 ## Suggested validation and acceptance
 1. Unauthorized employee cannot upload or run flow.
 2. Flow cannot retrieve Key Vault secrets directly.
-3. Runtime identity cannot build models, enumerate unrelated resources or read unrelated secrets.
+3. The Function rejects user-selected models and build requests. Its identity cannot read unrelated secrets. Test key privileges separately.
 4. Denied Key Vault read and unauthorized RBAC change create auditable events.
 5. No ID image or ID number appears in Flow run history, Function logs, Sentinel or App Insights.
 6. Storage retention and deletion tests pass; incident response and key rotation are exercised.
@@ -71,3 +82,10 @@ See [sentinel/queries.kql](sentinel/queries.kql) for sample detections and deplo
 - [Azure Key Vault security](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features)
 - [Microsoft Sentinel scheduled analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-custom)
 - [Power Platform data policies](https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention)
+
+- [Document Intelligence Studio](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/quickstarts/get-started-studio)
+- [Custom template](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/train/custom-template)
+- [Storage and managed identity](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/authentication/managed-identities)
+- [Analyze document](https://learn.microsoft.com/en-us/rest/api/aiservices/document-models/analyze-document-from-stream)
+- [Key Vault connector](https://learn.microsoft.com/en-us/connectors/keyvault/)
+- [MCSB identity controls](https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-identity-management)
