@@ -1,8 +1,17 @@
 # Secure Egyptian National ID OCR — Reference Security Architecture
 
+**Project: Egyptian National ID OCR — Secure AI Document Processing**
+
+**One project, multiple workstreams:** Azure AI Document Intelligence custom model, Power Apps/Power Automate upload workflow, Azure Function integration, Key Vault, Entra ID, RBAC, Conditional Access, network/data protection, Microsoft Sentinel and compliance mapping. All controls, scripts and articles below belong to this same Egyptian ID project.
+
 **Case study | Azure AI Document Intelligence + Power Apps/Power Automate + Azure Key Vault + Microsoft Sentinel**
 
 > Reference design, not a deployed production solution. Never upload real national ID images, credentials, or extracted PII to this public repository.
+
+**Project documents:**
+- [Architecture, technical steps, management/data planes, identities, RBAC, Key Vault, Conditional Access and diagram](IMPLEMENTATION.md)
+- [Microsoft Sentinel KQL detections and alert candidates](sentinel/queries.kql)
+- [Published WordPress project case study](https://profadmins.com/2026/12/31/secure-egyptian-id-ocr-azure-ai-waf-se05-mcsb-sentinel/)
 
 **Implementation walkthrough:** [Technical implementation, RBAC, Key Vault, Conditional Access and flowchart](IMPLEMENTATION.md).
 
